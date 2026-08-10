@@ -2,6 +2,8 @@
 
 **Won Chul Yang** — public edition v1.0 (2026)
 
+DOI: [10.5281/zenodo.21871946](https://doi.org/10.5281/zenodo.21871946)
+
 Part of the [Dual-Rail Carrier Program](https://github.com/ycmath/dual-rail-carrier-program) — the series hub (map, citation DAG, DOIs, release standards).
 
 Does the dual-rail carrier's carry — the socle differential of its
