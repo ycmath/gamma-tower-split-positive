@@ -1,0 +1,5 @@
+name = "GammaTower"
+defaultTargets = ["GammaTower"]
+
+[[lean_lib]]
+name = "GammaTower"

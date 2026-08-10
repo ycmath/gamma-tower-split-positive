@@ -1,0 +1,22 @@
+'GammaTower.pow_split' depends on axioms: [propext, Quot.sound]
+'GammaTower.b_leg' depends on axioms: [propext, Quot.sound]
+'GammaTower.defect_nonzero' depends on axioms: [propext, Quot.sound]
+'GammaTower.defect_value' depends on axioms: [propext, Quot.sound]
+'GammaTower.reduction_kills' depends on axioms: [propext]
+'GammaTower.split_arithmetic' depends on axioms: [propext, Quot.sound]
+'GammaTower.z1_m1' does not depend on any axioms
+'GammaTower.z1_m2' does not depend on any axioms
+'GammaTower.z1_m3' does not depend on any axioms
+'GammaTower.z1_m4' does not depend on any axioms
+'GammaTower.b1_m1' does not depend on any axioms
+'GammaTower.b1_m2' does not depend on any axioms
+'GammaTower.b1_m3' does not depend on any axioms
+'GammaTower.b1_m4' does not depend on any axioms
+'GammaTower.h1_m1' does not depend on any axioms
+'GammaTower.h1_m2' does not depend on any axioms
+'GammaTower.h1_m3' does not depend on any axioms
+'GammaTower.h1_m4' does not depend on any axioms
+'GammaTower.act_mul' does not depend on any axioms
+'GammaTower.E_support' does not depend on any axioms
+'GammaTower.E_cocycle' does not depend on any axioms
+'GammaTower.E_not_coboundary' does not depend on any axioms

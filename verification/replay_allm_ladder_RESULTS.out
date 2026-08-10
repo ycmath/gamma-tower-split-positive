@@ -1,0 +1,313 @@
+========================================================================
+replay_allm_ladder.py -- the all-m degree-one ladder
+========================================================================
+group        V4 = {1, P, s, sP}
+module       K_m = (Z/2^m)^2, basis (socle-vector, head-vector)
+action       P and sP act by M = [[1,1],[0,-1]] mod 2^m
+             1 and s act trivially
+coordinates  M(x,y) = (x+y, -y)
+             (1+M)(x,y) = (2x+y, 0),  (M-1)(x,y) = (y, -2y)
+arithmetic   exact integers and exact F2 linear algebra
+range        m = 1..8
+
+closed forms under test:
+  Z^1_m     = { ((t,-2t), (eps*2^(m-1),0)) : t in Z/2^m, eps in {0,1} }
+  B^1_m     = { ((t,-2t), (0,0))           : t in Z/2^m }
+  H^1_m     = C2, generator class eps = 1
+  E_m       : E_m(P) = 0, E_m(s) = E_m(sP) = (2^(m-1),0)
+  (d E_m)(g,h) = 2^m * e_soc * sbit(g) * sbit(h)   in K_{m+1}
+
+------------------------------------------------------------------------
+(a) Z^1: the closed form is closed, and it is everything
+------------------------------------------------------------------------
+  Rows: |Z^1| from the closed form, and the two exhaustive converse
+  component sets. Each 1-cochain is tested on ALL 16 ordered pairs.
+
+   m   2^(m+1)   |Z^1_form|   |ker(1+M)|   |b-solutions|
+  ---  --------  -----------  -----------  -------------
+    1         4            4            2              2
+[PASS] m=1: every element of the closed form is a 1-cocycle (all 16 pairs)
+[PASS] m=1: |Z^1_form| = 2^(m+1) = 4
+[PASS] m=1: ker(1+M) = {(t,-2t)} exactly, order 2^m
+[PASS] m=1: the b-conditions 2b=0 and (M-1)b=0 have exactly the two solutions 0 and 2^(m-1)*e_soc
+[PASS] m=1: closed form = ker(1+M) x b-solutions
+    2         8            8            4              2
+[PASS] m=2: every element of the closed form is a 1-cocycle (all 16 pairs)
+[PASS] m=2: |Z^1_form| = 2^(m+1) = 8
+[PASS] m=2: ker(1+M) = {(t,-2t)} exactly, order 2^m
+[PASS] m=2: the b-conditions 2b=0 and (M-1)b=0 have exactly the two solutions 0 and 2^(m-1)*e_soc
+[PASS] m=2: closed form = ker(1+M) x b-solutions
+    3        16           16            8              2
+[PASS] m=3: every element of the closed form is a 1-cocycle (all 16 pairs)
+[PASS] m=3: |Z^1_form| = 2^(m+1) = 16
+[PASS] m=3: ker(1+M) = {(t,-2t)} exactly, order 2^m
+[PASS] m=3: the b-conditions 2b=0 and (M-1)b=0 have exactly the two solutions 0 and 2^(m-1)*e_soc
+[PASS] m=3: closed form = ker(1+M) x b-solutions
+    4        32           32           16              2
+[PASS] m=4: every element of the closed form is a 1-cocycle (all 16 pairs)
+[PASS] m=4: |Z^1_form| = 2^(m+1) = 32
+[PASS] m=4: ker(1+M) = {(t,-2t)} exactly, order 2^m
+[PASS] m=4: the b-conditions 2b=0 and (M-1)b=0 have exactly the two solutions 0 and 2^(m-1)*e_soc
+[PASS] m=4: closed form = ker(1+M) x b-solutions
+    5        64           64           32              2
+[PASS] m=5: every element of the closed form is a 1-cocycle (all 16 pairs)
+[PASS] m=5: |Z^1_form| = 2^(m+1) = 64
+[PASS] m=5: ker(1+M) = {(t,-2t)} exactly, order 2^m
+[PASS] m=5: the b-conditions 2b=0 and (M-1)b=0 have exactly the two solutions 0 and 2^(m-1)*e_soc
+[PASS] m=5: closed form = ker(1+M) x b-solutions
+    6       128          128           64              2
+[PASS] m=6: every element of the closed form is a 1-cocycle (all 16 pairs)
+[PASS] m=6: |Z^1_form| = 2^(m+1) = 128
+[PASS] m=6: ker(1+M) = {(t,-2t)} exactly, order 2^m
+[PASS] m=6: the b-conditions 2b=0 and (M-1)b=0 have exactly the two solutions 0 and 2^(m-1)*e_soc
+[PASS] m=6: closed form = ker(1+M) x b-solutions
+    7       256          256          128              2
+[PASS] m=7: every element of the closed form is a 1-cocycle (all 16 pairs)
+[PASS] m=7: |Z^1_form| = 2^(m+1) = 256
+[PASS] m=7: ker(1+M) = {(t,-2t)} exactly, order 2^m
+[PASS] m=7: the b-conditions 2b=0 and (M-1)b=0 have exactly the two solutions 0 and 2^(m-1)*e_soc
+[PASS] m=7: closed form = ker(1+M) x b-solutions
+    8       512          512          256              2
+[PASS] m=8: every element of the closed form is a 1-cocycle (all 16 pairs)
+[PASS] m=8: |Z^1_form| = 2^(m+1) = 512
+[PASS] m=8: ker(1+M) = {(t,-2t)} exactly, order 2^m
+[PASS] m=8: the b-conditions 2b=0 and (M-1)b=0 have exactly the two solutions 0 and 2^(m-1)*e_soc
+[PASS] m=8: closed form = ker(1+M) x b-solutions
+
+  Converse argument backing the component enumeration above:
+    (d f)(P,P) = (1+M) f(P),   (d f)(s,s) = 2 f(s),
+    (d f)(s,P) = (1-M) f(s),   (d f)(P,s) = f(P) + M f(s) - f(sP),
+    (d f)(1,1) = f(1).
+  So a 1-cocycle has f(1)=0 and f(sP)=f(P)+M f(s) forced, and the
+  remaining freedom is exactly ker(1+M) for f(P) and the b-solution
+  set for f(s). Both are enumerated exhaustively above.
+
+------------------------------------------------------------------------
+(a') joint exhaustive enumeration over all pairs (a,b), m = 1..5
+------------------------------------------------------------------------
+[PASS] m=1: exhaustive scan of all 16 pairs (a,b) reproduces Z^1 exactly
+[PASS] m=2: exhaustive scan of all 256 pairs (a,b) reproduces Z^1 exactly
+[PASS] m=3: exhaustive scan of all 4096 pairs (a,b) reproduces Z^1 exactly
+[PASS] m=4: exhaustive scan of all 65536 pairs (a,b) reproduces Z^1 exactly
+[PASS] m=5: exhaustive scan of all 1048576 pairs (a,b) reproduces Z^1 exactly
+
+------------------------------------------------------------------------
+(a'') exhaustive enumeration over ALL maps V4 -> K_m, m = 1..2
+------------------------------------------------------------------------
+  This also confirms that f(1)=0 and f(sP)=f(P)+M f(s) are forced
+  rather than assumed.
+[PASS] m=1: all 256 maps scanned; number of 1-cocycles is 2^(m+1) = 4
+[PASS] m=1: every 1-cocycle has f(1) = 0
+[PASS] m=1: every 1-cocycle has f(sP) = f(P) + M f(s)
+[PASS] m=1: the (f(P), f(s)) pairs are exactly the closed form
+[PASS] m=2: all 65536 maps scanned; number of 1-cocycles is 2^(m+1) = 8
+[PASS] m=2: every 1-cocycle has f(1) = 0
+[PASS] m=2: every 1-cocycle has f(sP) = f(P) + M f(s)
+[PASS] m=2: the (f(P), f(s)) pairs are exactly the closed form
+
+------------------------------------------------------------------------
+(b) B^1: the closed form, verified against the enumerated image of d^0
+------------------------------------------------------------------------
+   m   |B^1_enum|   |B^1_form|   2^m
+  ---  -----------  -----------  -----
+    1            2            2      2
+[PASS] m=1: B^1 from d^0 equals { ((t,-2t),(0,0)) }
+[PASS] m=1: |B^1| = 2^m = 2
+[PASS] m=1: B^1 is contained in Z^1
+[PASS] m=1: the s-component of every coboundary is 0
+    2            4            4      4
+[PASS] m=2: B^1 from d^0 equals { ((t,-2t),(0,0)) }
+[PASS] m=2: |B^1| = 2^m = 4
+[PASS] m=2: B^1 is contained in Z^1
+[PASS] m=2: the s-component of every coboundary is 0
+    3            8            8      8
+[PASS] m=3: B^1 from d^0 equals { ((t,-2t),(0,0)) }
+[PASS] m=3: |B^1| = 2^m = 8
+[PASS] m=3: B^1 is contained in Z^1
+[PASS] m=3: the s-component of every coboundary is 0
+    4           16           16     16
+[PASS] m=4: B^1 from d^0 equals { ((t,-2t),(0,0)) }
+[PASS] m=4: |B^1| = 2^m = 16
+[PASS] m=4: B^1 is contained in Z^1
+[PASS] m=4: the s-component of every coboundary is 0
+    5           32           32     32
+[PASS] m=5: B^1 from d^0 equals { ((t,-2t),(0,0)) }
+[PASS] m=5: |B^1| = 2^m = 32
+[PASS] m=5: B^1 is contained in Z^1
+[PASS] m=5: the s-component of every coboundary is 0
+    6           64           64     64
+[PASS] m=6: B^1 from d^0 equals { ((t,-2t),(0,0)) }
+[PASS] m=6: |B^1| = 2^m = 64
+[PASS] m=6: B^1 is contained in Z^1
+[PASS] m=6: the s-component of every coboundary is 0
+    7          128          128    128
+[PASS] m=7: B^1 from d^0 equals { ((t,-2t),(0,0)) }
+[PASS] m=7: |B^1| = 2^m = 128
+[PASS] m=7: B^1 is contained in Z^1
+[PASS] m=7: the s-component of every coboundary is 0
+    8          256          256    256
+[PASS] m=8: B^1 from d^0 equals { ((t,-2t),(0,0)) }
+[PASS] m=8: |B^1| = 2^m = 256
+[PASS] m=8: B^1 is contained in Z^1
+[PASS] m=8: the s-component of every coboundary is 0
+
+------------------------------------------------------------------------
+(d) closed form (d E_m)(g,h) = 2^m * e_soc * sbit(g) * sbit(h)
+------------------------------------------------------------------------
+  E_m is lifted to K_{m+1} by the same formula and d is computed
+  modulo 2^(m+1), over ALL 16 ordered pairs.
+
+   m   modulus   pairs checked   nonzero entries   all match
+  ---  --------  --------------  ----------------  ---------
+    1         4              16                 4       True
+[PASS] m=1: (d E_m)(g,h) = 2^m * e_soc * sbit(g) * sbit(h) on all 16 pairs
+[PASS] m=1: exactly four nonzero entries
+[PASS] m=1: every entry of d E_m is divisible by 2^m
+    2         8              16                 4       True
+[PASS] m=2: (d E_m)(g,h) = 2^m * e_soc * sbit(g) * sbit(h) on all 16 pairs
+[PASS] m=2: exactly four nonzero entries
+[PASS] m=2: every entry of d E_m is divisible by 2^m
+    3        16              16                 4       True
+[PASS] m=3: (d E_m)(g,h) = 2^m * e_soc * sbit(g) * sbit(h) on all 16 pairs
+[PASS] m=3: exactly four nonzero entries
+[PASS] m=3: every entry of d E_m is divisible by 2^m
+    4        32              16                 4       True
+[PASS] m=4: (d E_m)(g,h) = 2^m * e_soc * sbit(g) * sbit(h) on all 16 pairs
+[PASS] m=4: exactly four nonzero entries
+[PASS] m=4: every entry of d E_m is divisible by 2^m
+    5        64              16                 4       True
+[PASS] m=5: (d E_m)(g,h) = 2^m * e_soc * sbit(g) * sbit(h) on all 16 pairs
+[PASS] m=5: exactly four nonzero entries
+[PASS] m=5: every entry of d E_m is divisible by 2^m
+    6       128              16                 4       True
+[PASS] m=6: (d E_m)(g,h) = 2^m * e_soc * sbit(g) * sbit(h) on all 16 pairs
+[PASS] m=6: exactly four nonzero entries
+[PASS] m=6: every entry of d E_m is divisible by 2^m
+    7       256              16                 4       True
+[PASS] m=7: (d E_m)(g,h) = 2^m * e_soc * sbit(g) * sbit(h) on all 16 pairs
+[PASS] m=7: exactly four nonzero entries
+[PASS] m=7: every entry of d E_m is divisible by 2^m
+    8       512              16                 4       True
+[PASS] m=8: (d E_m)(g,h) = 2^m * e_soc * sbit(g) * sbit(h) on all 16 pairs
+[PASS] m=8: exactly four nonzero entries
+[PASS] m=8: every entry of d E_m is divisible by 2^m
+[PASS] dividing by 2^m gives the same K_1-valued table eta for every m = 1..8
+
+  eta as a table of values in K_1 (basis: socle, head):
+      g \ h        1     P     s    sP
+      1        (0,0) (0,0) (0,0) (0,0)
+      P        (0,0) (0,0) (0,0) (0,0)
+      s        (0,0) (0,0) (1,0) (1,0)
+      sP       (0,0) (0,0) (1,0) (1,0)
+
+  certifying that eta is nonzero in H^2(V4; K_1)
+  (full inhomogeneous bar complex, COCHAINS NOT NORMALIZED)
+    dim C^2 = 32, rank d^1 = 6, rank d^2 = 25, dim H^2 = 1
+[PASS] dim H^2(V4; K_1) = 1
+[PASS] eta is a 2-cocycle
+[PASS] eta is NOT a 2-coboundary
+[PASS] d^1 o d^0 = 0
+
+------------------------------------------------------------------------
+(c) H^1 = C2, reduction is zero, connecting map is injective
+------------------------------------------------------------------------
+   m   |Z^1|  |B^1|  |H^1|  generator f(s)   reduction of the
+                                             next generator
+  ---  -----  -----  -----  ---------------  ----------------
+    1      4      2      2  (1,0)            (0,0)
+[PASS] m=1: |H^1| = |Z^1|/|B^1| = 2, so H^1 = C2
+[PASS] m=1: the eps=1 element is a cocycle and not a coboundary
+[PASS] m=1: Z^1 is the disjoint union of B^1 and the generator coset
+[PASS] m=1: reduction K_{m+1} -> K_m sends the generator to 0 (2^m = 0 mod 2^m)
+[PASS] m=1: the reduced generator lies in B^1, so its class is 0
+[PASS] m=1: delta_m of the generator is eta, which is nonzero
+[PASS] m=1: ker delta_m = 0 (H^1 = C2 and delta_m of the generator != 0)
+[PASS] m=1: im(reduction on H^1) = 0 = ker delta_m
+    2      8      4      2  (2,0)            (0,0)
+[PASS] m=2: |H^1| = |Z^1|/|B^1| = 2, so H^1 = C2
+[PASS] m=2: the eps=1 element is a cocycle and not a coboundary
+[PASS] m=2: Z^1 is the disjoint union of B^1 and the generator coset
+[PASS] m=2: reduction K_{m+1} -> K_m sends the generator to 0 (2^m = 0 mod 2^m)
+[PASS] m=2: the reduced generator lies in B^1, so its class is 0
+[PASS] m=2: delta_m of the generator is eta, which is nonzero
+[PASS] m=2: ker delta_m = 0 (H^1 = C2 and delta_m of the generator != 0)
+[PASS] m=2: im(reduction on H^1) = 0 = ker delta_m
+    3     16      8      2  (4,0)            (0,0)
+[PASS] m=3: |H^1| = |Z^1|/|B^1| = 2, so H^1 = C2
+[PASS] m=3: the eps=1 element is a cocycle and not a coboundary
+[PASS] m=3: Z^1 is the disjoint union of B^1 and the generator coset
+[PASS] m=3: reduction K_{m+1} -> K_m sends the generator to 0 (2^m = 0 mod 2^m)
+[PASS] m=3: the reduced generator lies in B^1, so its class is 0
+[PASS] m=3: delta_m of the generator is eta, which is nonzero
+[PASS] m=3: ker delta_m = 0 (H^1 = C2 and delta_m of the generator != 0)
+[PASS] m=3: im(reduction on H^1) = 0 = ker delta_m
+    4     32     16      2  (8,0)            (0,0)
+[PASS] m=4: |H^1| = |Z^1|/|B^1| = 2, so H^1 = C2
+[PASS] m=4: the eps=1 element is a cocycle and not a coboundary
+[PASS] m=4: Z^1 is the disjoint union of B^1 and the generator coset
+[PASS] m=4: reduction K_{m+1} -> K_m sends the generator to 0 (2^m = 0 mod 2^m)
+[PASS] m=4: the reduced generator lies in B^1, so its class is 0
+[PASS] m=4: delta_m of the generator is eta, which is nonzero
+[PASS] m=4: ker delta_m = 0 (H^1 = C2 and delta_m of the generator != 0)
+[PASS] m=4: im(reduction on H^1) = 0 = ker delta_m
+    5     64     32      2  (16,0)           (0,0)
+[PASS] m=5: |H^1| = |Z^1|/|B^1| = 2, so H^1 = C2
+[PASS] m=5: the eps=1 element is a cocycle and not a coboundary
+[PASS] m=5: Z^1 is the disjoint union of B^1 and the generator coset
+[PASS] m=5: reduction K_{m+1} -> K_m sends the generator to 0 (2^m = 0 mod 2^m)
+[PASS] m=5: the reduced generator lies in B^1, so its class is 0
+[PASS] m=5: delta_m of the generator is eta, which is nonzero
+[PASS] m=5: ker delta_m = 0 (H^1 = C2 and delta_m of the generator != 0)
+[PASS] m=5: im(reduction on H^1) = 0 = ker delta_m
+    6    128     64      2  (32,0)           (0,0)
+[PASS] m=6: |H^1| = |Z^1|/|B^1| = 2, so H^1 = C2
+[PASS] m=6: the eps=1 element is a cocycle and not a coboundary
+[PASS] m=6: Z^1 is the disjoint union of B^1 and the generator coset
+[PASS] m=6: reduction K_{m+1} -> K_m sends the generator to 0 (2^m = 0 mod 2^m)
+[PASS] m=6: the reduced generator lies in B^1, so its class is 0
+[PASS] m=6: delta_m of the generator is eta, which is nonzero
+[PASS] m=6: ker delta_m = 0 (H^1 = C2 and delta_m of the generator != 0)
+[PASS] m=6: im(reduction on H^1) = 0 = ker delta_m
+    7    256    128      2  (64,0)           (0,0)
+[PASS] m=7: |H^1| = |Z^1|/|B^1| = 2, so H^1 = C2
+[PASS] m=7: the eps=1 element is a cocycle and not a coboundary
+[PASS] m=7: Z^1 is the disjoint union of B^1 and the generator coset
+[PASS] m=7: reduction K_{m+1} -> K_m sends the generator to 0 (2^m = 0 mod 2^m)
+[PASS] m=7: the reduced generator lies in B^1, so its class is 0
+[PASS] m=7: delta_m of the generator is eta, which is nonzero
+[PASS] m=7: ker delta_m = 0 (H^1 = C2 and delta_m of the generator != 0)
+[PASS] m=7: im(reduction on H^1) = 0 = ker delta_m
+    8    512    256      2  (128,0)          (0,0)
+[PASS] m=8: |H^1| = |Z^1|/|B^1| = 2, so H^1 = C2
+[PASS] m=8: the eps=1 element is a cocycle and not a coboundary
+[PASS] m=8: Z^1 is the disjoint union of B^1 and the generator coset
+[PASS] m=8: reduction K_{m+1} -> K_m sends the generator to 0 (2^m = 0 mod 2^m)
+[PASS] m=8: the reduced generator lies in B^1, so its class is 0
+[PASS] m=8: delta_m of the generator is eta, which is nonzero
+[PASS] m=8: ker delta_m = 0 (H^1 = C2 and delta_m of the generator != 0)
+[PASS] m=8: im(reduction on H^1) = 0 = ker delta_m
+
+------------------------------------------------------------------------
+the split
+------------------------------------------------------------------------
+  For every m in 1..8:
+    H^1(V4; K_m) = C2, generated by
+        E_m(P) = 0,  E_m(s) = E_m(sP) = (2^(m-1), 0);
+    delta_m(E_m) = eta != 0 in H^2(V4; K_1);
+    the reduction H^1(K_{m+1}) -> H^1(K_m) is the zero map;
+    ker delta_m = 0 = im(reduction), as the exact sequence demands.
+
+  Reading: a nonzero obstruction VALUE exists at every single level,
+  and it is the same eta at every level; but no nonzero class can be
+  carried up the tower, because the reduction map kills it. The
+  levelwise value exists, the persistent class is impossible.
+
+------------------------------------------------------------------------
+summary
+------------------------------------------------------------------------
+  checks passed: 178 / 178
+  Z^1_m = { ((t,-2t), (eps*2^(m-1),0)) },  |Z^1_m| = 2^(m+1)
+  B^1_m = { ((t,-2t), (0,0)) },            |B^1_m| = 2^m
+  H^1_m = C2 for m = 1..8;  delta_m(E_m) = eta != 0
+
+VERDICT: ALL PASS

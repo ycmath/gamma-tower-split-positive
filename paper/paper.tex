@@ -1,0 +1,515 @@
+% !TeX program = pdflatex
+% The Carrier's Internal 2-Adic Tower Is Split-Positive
+% LaTeX edition, ported 1:1 from paper.md (public edition v1.0, 2026).
+\documentclass[11pt]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{amsthm}
+\usepackage{enumitem}
+\usepackage[hyphens]{url}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue,
+            pdftitle={The Carrier's Internal 2-Adic Tower Is Split-Positive},
+            pdfauthor={Won Chul Yang}]{hyperref}
+
+% --- theorem environments: one shared counter, reset by section -------------
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+% --- operators --------------------------------------------------------------
+\DeclareMathOperator{\rad}{rad}
+\DeclareMathOperator{\soc}{soc}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\Z}{\mathbb{Z}}
+
+\emergencystretch=2em
+
+\title{The Carrier's Internal 2-Adic Tower Is Split-Positive:\\
+Levelwise Obstruction Values Without a Persistent Class}
+\author{Won Chul Yang\\
+Independent researcher\\
+\texttt{wcy0969@gmail.com}}
+\date{Public edition v1.0 (2026)}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+The dual-rail carrier D4 carries a degree-one, 2-primary obstruction --- the carry,
+realized as the socle differential of its resolved block $W_2$ over
+$R = \F_2[V_4]$ [8]. This paper asks whether the carry seeds a
+carrier-\emph{internal} 2-adic tower: a level-indexed family of coefficient objects
+whose connecting obstructions repeat the seed at every level $m$. The answer is a
+precise \textbf{split}. First, a \textbf{route-forcing theorem}: over
+$R \cong \F_2[u,v]/(u^2,v^2)$ the radical cubes to zero, so no ordinary module
+supports a Loewy tower of depth beyond three --- and we prove the stronger statement
+that \textbf{no uniserial $R$-module of Loewy length three exists at all}
+(commutativity of $u$ and $v$ forces the second step to die), so the
+module-theoretic route out of the seed is closed already at the first climb; only
+\emph{coefficient-system} towers, which are not $R$-modules, survive. Second, on the
+surviving route, the signed-unipotent family $K_m = (\Z/2^m)^2$ (rail swap acting by
+$\begin{pmatrix}1&1\\0&-1\end{pmatrix}$, De Morgan involution
+trivially --- the family published in [9]) is analyzed \textbf{for all $m$} by a
+closed-form crossed-homomorphism computation: $H^1(V_4; K_m) = C_2$ with explicit
+generator $e_m$, the connecting map of the socle sequence
+$0 \to K_1 \to K_{m+1} \to K_m \to 0$ sends $e_m$ to a fixed nonzero class
+$\eta \in H^2(V_4; K_1)$ ($\dim H^2 = 1$) at every level, and the reduction
+$H^1(K_{m+1}) \to H^1(K_m)$ annihilates the generator. Third, the
+\textbf{split-positive theorem}: a levelwise obstruction \emph{value} ($\eta$, the
+same class at every rung) exists for all $m$, while a reduction-persistent nonzero
+\emph{class} is impossible --- by exactness, the image of the reduction equals the
+kernel of the connecting map, which is zero. The tower is genuinely there, and
+genuinely refuses to be a single persistent object: the level index is irreducible
+data, and the correct encoding is the level-indexed family
+$(m, K_m, H^1, \delta_m, \eta)$. We identify $\eta$ by an explicit
+convention-independent cocycle (supported on the four $\sigma$-pairs with socle
+value) and untangle a notational trap about its monomial labels. No identification
+with quantum-code Bockstein towers is claimed --- the scoped no-go separating the two
+is published [9]; this tower is the carrier-internal object that survives on the
+carrier's own side of that separation. All finite identities and the all-$m$
+arithmetic are machine-verified in Lean 4 (core only) and independently replayed.
+\end{abstract}
+
+\section{Introduction}
+
+The published core of this series established: the dual-rail carrier's single
+essential cohomological obstruction is degree-one and 2-primary --- the carry, the
+resolved-face character of the Klein four-group $V_4$, realized intrinsically as the
+nonsplit socle extension of the resolved block $W_2$ over $R = \F_2[V_4]$ [8]; the
+carry decouples from every degree-three object by bidegree [8]; the negation-cost
+filtration is a \emph{level}, not a degree [6, 7]; and the carrier's candidate
+coefficient towers were computed in the course of separating the carry from the
+Bockstein obstructions of quantum CSS codes: the native tower stops at $m = 1$, the
+sign-twisted tower has all rungs but zero persistent obstruction, and a third,
+signed-unipotent family $K_m = (\Z/2^m)^2$ has one-dimensional $H^1$ with nonzero
+connecting map at every computed level [9].
+
+This paper is about that third family --- the carrier-\emph{internal} 2-adic tower ---
+and it answers three questions completely, on the four-element carrier:
+
+\begin{enumerate}[label=\arabic*.,leftmargin=*]
+\item \textbf{Why a coefficient tower?} (\S3) Could an ordinary $R$-module tower
+extend the socle seed instead --- a module $W_m$ whose Loewy ladder climbs with $m$?
+No: $\rad(R)^3 = 0$ caps every module's Loewy length at three, and --- stronger ---
+\textbf{no uniserial $R$-module of Loewy length three exists} (Theorem~3.2; the
+commutativity relation $uv = vu$ kills the second step). The seed $W_2$ is uniserial
+of length two; it cannot be climbed even once within $R$-modules. The route through
+$\Z/2^m$ coefficient systems --- which are not $R$-modules --- is the only survivor.
+This forcing argument is the paper's structural foundation and appears here in full
+for the first time.
+\item \textbf{What does the surviving tower do, for all $m$?} (\S4) A closed-form
+crossed-homomorphism computation, uniform in $m$: $H^1(V_4; K_m) = C_2$, generator
+$e_m$ (value $2^{m-1} \cdot s$ on the De Morgan involution), connecting class
+$\delta_m(e_m) = \eta \neq 0$ fixed for all $m$, reduction annihilating the
+generator. The $m \le 6$ enumerations published in [9] are the finite shadow of this
+theorem.
+\item \textbf{What is the tower's verdict?} (\S5--\S6) \textbf{Split-positive}: the
+levelwise obstruction value exists at every rung, and a reduction-persistent class is
+impossible --- not by accident but by exactness. The tower is real; it just cannot be
+compressed into one class. The correct object is the level-indexed family, with the
+level as irreducible data (\S6), in exact parallel with the level $\neq$ degree
+principle across the series.
+\end{enumerate}
+
+\textbf{What is not claimed.} No identification of this tower with quantum-code
+Bockstein towers --- the published scoped no-go [9] separates them, and nothing here
+crosses it; this tower is what lives on the carrier's own side. No claim beyond the
+four-element carrier. No Lean formalization of the $H^2$ dimension count (it is
+replay-verified; the Lean layer covers the cocycle identities, the non-coboundary
+exhaustion, the ladder counts, and the all-$m$ arithmetic core).
+
+\section{The seed}
+
+\begin{definition}
+D4 is the dual-rail carrier --- the four-element De Morgan lattice of Belnap's logic
+[1, 2]: states UNK, TRU, FAL, CON with componentwise lattice structure;
+$V_4 = \langle \sigma, P \rangle$ its symmetry group ($\sigma$ the De Morgan
+involution, $P$ the monotone rail swap, $\sigma P$ fixing the resolved face
+pointwise). $R = \F_2[V_4] \cong \F_2[u,v]/(u^2, v^2)$ with $u = P - 1$,
+$v = \sigma P - 1$: a four-dimensional commutative local ring with maximal ideal
+$\mathfrak{m} = (u, v)$ and $\mathfrak{m}^3 = 0$ ([8, Lemma 2.2]).
+\end{definition}
+
+\textbf{The seed (published).} The resolved block $W_2 = \F_2\{\mathrm{TRU},
+\mathrm{FAL}\}$ has one-dimensional socle $\langle \mathrm{TRU} + \mathrm{FAL}
+\rangle$; its socle sequence is nonsplit; the connecting differential
+$\delta(\mathrm{TRU}) = u \cdot \mathrm{TRU} = \mathrm{TRU} + \mathrm{FAL}$ realizes
+the carry class in $\operatorname{Ext}^1_R(k, k) = H^1(V_4; \F_2)$ [8, Thm.~4.2]. In
+tower coordinates we write $s$ for the socle generator (the image of
+$\mathrm{TRU} + \mathrm{FAL}$) and $t$ for the head lift (the image of
+$\mathrm{TRU}$); at the base, the $P$-action on $\F_2 s \oplus \F_2 t$ is unipotent
+--- $(P-1)t = s$, $(P-1)s = 0$ --- and $\sigma P$ acts the same way while $\sigma$
+acts trivially in the presentation used throughout ([9, \S8]; the replayed family).
+
+\textbf{The question.} Does the seed extend to a \emph{tower}: for each level $m$, an
+object $K_m$ with a distinguished cohomology class whose connecting obstruction
+reproduces the seed --- so that the carrier owns an internal 2-adic ladder in the way
+its quantum-code sibling owns the Bockstein ladder [3, 9]?
+
+\section{Route forcing: modules cannot climb}
+
+Two candidate routes present themselves: (i) an \emph{$R$-module} route --- find
+modules $W_m$ whose Loewy ladders deepen with $m$, extending $W_2$; (ii) a
+\emph{coefficient-system} route --- keep the group $V_4$ and change the coefficients
+to $\Z/2^m$ with a chosen action. This section closes route (i) completely.
+
+\begin{proposition}[the radical cap]
+$\rad(R)^3 = 0$. Hence every $R$-module has Loewy length at most 3: no $R$-module
+realizes a Loewy ladder of depth $m \ge 4$.
+\end{proposition}
+
+\begin{proof}
+$\rad(R) = \mathfrak{m} = (u,v)$ with $u^2 = v^2 = 0$ and $uv = vu$, so
+$\mathfrak{m}^2 = \langle uv \rangle$ and
+$\mathfrak{m}^3 = \langle u^2 v, uv^2 \rangle = 0$. The Loewy length of any module is
+bounded by the nilpotency degree of the radical [10, 11].
+\end{proof}
+
+The cap still permits depth 3. The stronger obstruction is:
+
+\begin{theorem}[no uniserial length-3 module]
+There is no uniserial $R$-module of Loewy length 3 --- with \emph{any} composition
+factors.
+\end{theorem}
+
+\begin{proof}
+Suppose $M$ is uniserial of Loewy length 3 with top generator $x$, so
+$\rad M = \mathfrak{m}M$,
+$\rad^2 M = \mathfrak{m}^2 M = \langle uvx \rangle \neq 0$, $\rad^3 M = 0$, and
+$\dim(\rad M / \rad^2 M) = 1$. The layer $\rad M/\rad^2 M$ is spanned by the images
+of $ux$ and $vx$, so some nonzero $\F_2$-combination lies in $\rad^2 M$. Two cases
+(the third, $vx + \rad^2$ spanning with $ux \in \rad^2$, is symmetric to the first
+under $u \leftrightarrow v$):
+
+\emph{Case $ux \in \rad^2 M$.} Then
+$\rad^2 M = \mathfrak{m} \cdot \rad M
+ = \mathfrak{m}(\langle vx \rangle + \rad^2 M)
+ = \langle uvx, v^2 x \rangle + \mathfrak{m} \cdot \rad^2 M
+ = \langle uvx \rangle$
+($v^2 = 0$, $\mathfrak{m} \cdot \rad^2 \subseteq \rad^3 = 0$). Write
+$ux = c \cdot uvx$ with $c \in \F_2$. Apply $v$: $uvx = v(ux) = c \cdot uv^2 x = 0$
+(using $vu = uv$ and $v^2 = 0$). So $\rad^2 M = \langle uvx \rangle = 0$ ---
+contradicting Loewy length 3.
+
+\emph{Case $ux + vx \in \rad^2 M$.} Then $\rad M = \langle ux \rangle + \rad^2 M$, so
+$\rad^2 M = \mathfrak{m} \cdot \rad M = \langle u \cdot ux, v \cdot ux \rangle + 0
+= \langle uvx \rangle$ ($u^2 = 0$). Write $ux + vx = c \cdot uvx$. Apply $u$:
+$u^2 x + uvx = c \cdot u^2 v x$, i.e.\ $uvx = 0$ --- the same contradiction.
+\end{proof}
+
+\begin{corollary}[route forcing]
+The socle seed $W_2$ --- uniserial of Loewy length 2 --- admits no uniserial
+$R$-module extension of length 3: the module route out of the seed is closed at the
+very first climb, and (Proposition~3.1) closed absolutely from depth 4. Any
+carrier-internal tower must therefore live on route (ii): $\Z/2^m$ coefficient
+systems for $V_4$, which are not $R$-modules and hence evade both obstructions.
+\hfill\qedsymbol
+\end{corollary}
+
+\begin{remark}
+$R = \F_2[V_4]$ is of tame representation type with a classified module category
+[10, 12]; Theorem~3.2 is consistent with (and independently checkable against) that
+classification, but the direct proof above needs none of it. Note also that the
+regular module offers no detour: $R/\soc(R)$ has radical layer of dimension 2 --- a
+two-leg diamond, not a chain.
+\end{remark}
+
+\section{The tower, for all \texorpdfstring{$m$}{m}}
+
+\begin{definition}[the signed-unipotent family; published object {[9]}]
+For $m \ge 1$ let $K_m = (\Z/2^m)s \oplus (\Z/2^m)t$ with $V_4$-action: $P$ and
+$\sigma P$ act by
+\[
+  M = \begin{pmatrix} 1 & 1 \\ 0 & -1 \end{pmatrix} \pmod{2^m},
+\]
+$\sigma$ acts trivially. $M^2 = I$, and at $m = 1$ the action reduces to the
+unipotent seed action of \S2. The socle sequences
+\[
+  0 \longrightarrow K_1 \xrightarrow{\ \times 2^m\ } K_{m+1} \longrightarrow K_m
+  \longrightarrow 0
+\]
+(the kernel is the $2^m$-multiples, a copy of $K_1$ with the base action) connect the
+levels.
+\end{definition}
+
+Cohomology conventions: inhomogeneous cochains, crossed homomorphisms $Z^1$,
+coboundaries $B^1$ [4, 5].
+
+\begin{theorem}[the ladder, closed form, all $m \ge 1$]
+Write $a = f(P)$, $b = f(\sigma)$ for a normalized crossed homomorphism
+$f : V_4 \to K_m$; then $f(\sigma P) = a + M \cdot b$ is determined, and:
+\begin{enumerate}[label=\arabic*.,leftmargin=*]
+\item \textbf{Cocycles.} The conditions are $(I + M)a = 0$, $2b = 0$,
+$(M - I)b = 0$; in coordinates: $a = (a_1, -2a_1)$ with $a_1$ free, and
+$b = (\varepsilon \cdot 2^{m-1}, 0)$ with $\varepsilon \in \{0, 1\}$. Hence
+$|Z^1| = 2^{m+1}$.
+\item \textbf{Coboundaries.} $B^1 = \{a = (c, -2c),\, b = 0 : c \in \Z/2^m\}$:
+exactly the $a$-leg. Hence $|B^1| = 2^m$.
+\item \textbf{Cohomology.} $H^1(V_4; K_m) = C_2$, generated by $e_m$: $a = 0$,
+$b = (2^{m-1}, 0)$ --- value $2^{m-1} \cdot s$ on the De Morgan involution.
+\item \textbf{Connecting map.} Lifting $e_m$ to the level-$(m+1)$ cochain by the same
+formula, the cocycle defect is $(dE_m)(g, h) = 2^m \cdot s$ whenever
+$g, h \in \{\sigma, \sigma P\}$ and $0$ otherwise; dividing by the socle injection
+$\times 2^m$ gives the $K_1$-valued 2-cocycle $E$ supported on the four
+$\sigma$-pairs with value $s$. Thus $\delta_m(e_m) = [E] =: \eta$, \textbf{the same
+class for every $m$}, and $\eta \neq 0$ (Theorem~5.1); in particular
+$\ker \delta_m = 0$.
+\item \textbf{Reduction.} The coefficient reduction $K_{m+1} \to K_m$ sends
+$e_{m+1}$ (value $2^m \cdot s$) to $0$. Hence the image of
+$H^1(K_{m+1}) \to H^1(K_m)$ is zero.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) The relations of $V_4$ give: $f(P^2) = f(1) = 0 \Longleftrightarrow
+a + M \cdot a = (I+M)a = 0$;
+\[
+  I + M = \begin{pmatrix} 2 & 1 \\ 0 & 0 \end{pmatrix},
+\]
+so the condition is $2a_1 + a_2 = 0$, i.e.\ $a_2 = -2a_1$ with $a_1$ free.
+$f(\sigma^2) = 0 \Longleftrightarrow 2b = 0$ ($\sigma$ acts trivially), so both
+coordinates of $b$ are order-2 residues, i.e.\ lie in $\{0, 2^{m-1}\}$. Commutation
+$P\sigma = \sigma P \Longleftrightarrow a + M \cdot b = b + a \Longleftrightarrow
+(M - I)b = 0$;
+\[
+  M - I = \begin{pmatrix} 0 & 1 \\ 0 & -2 \end{pmatrix}
+\]
+forces $b_2 = 0$. Counting: $2^m$ choices for $a_1$ times 2 for $\varepsilon$.
+(2) A coboundary is $g \mapsto (g - 1) \cdot c$; for $g = \sigma$ this is 0, for
+$g = P$ it is $(M - I)c = (c_2, -2c_2)$ --- as $c_2$ ranges over $\Z/2^m$ this is
+exactly the $a$-leg, injectively. (3) $|Z^1|/|B^1| = 2$; the displayed $e_m$ is a
+cocycle ($\varepsilon = 1$) not of coboundary shape (its $b$-part is nonzero).
+(4) Lift $e_m$ by the same formula into $K_{m+1}$; the only relation that fails is
+$2b = 0$: now $2b = (2^m, 0) = 2^m \cdot s \neq 0$ in $\Z/2^{m+1}$. The defect
+$(dE)(g,h) = E(g) + g \cdot E(h) - E(gh)$ is therefore nonzero exactly where the
+$\sigma^2$-type relation is invoked --- the pairs with $g, h \in \{\sigma, \sigma P\}$
+--- with constant value $2^m \cdot s$ (a finite check over the sixteen pairs,
+kernel-verified and replayed for $m = 1..8$). Dividing by $\times 2^m$ yields $E$.
+(5) $e_{m+1}$ has value $2^m \cdot s$, and $2^m \equiv 0 \pmod{2^m}$.
+\end{proof}
+
+\begin{remark}
+The $m \le 6$ tables of [9] ($|Z^1| = 2^{m+1}$, $|B^1| = 2^m$, $|H^1| = 2$, $\delta$
+nonzero, $\ker \delta = 0$, image of reduction zero) are the enumerated shadow of
+Theorem~4.2; the shipped replay re-verifies the closed forms against full enumeration
+for $m \le 5$ and the parametrization for $m \le 8$.
+\end{remark}
+
+\section{The \texorpdfstring{$\eta$}{eta} class}
+
+\begin{theorem}
+Let $K_1 = \F_2 s \oplus \F_2 t$ with the base action (\S2), and let
+$E : V_4^2 \to K_1$ be the cocycle supported on the four pairs $(g,h)$ with
+$g, h \in \{\sigma, \sigma P\}$, with constant value $s$. Then $E$ is a 2-cocycle,
+$E$ is not a coboundary (all 256 1-cochains exhausted, kernel-checked), and
+$\dim H^2(V_4; K_1) = 1$ --- replay-verified in the full inhomogeneous bar complex
+($\dim Z^2 = 7$, $\dim B^2 = 6$) \emph{and} reconciled with the normalized complex
+($\dim Z^2 = 5$, $\dim B^2 = 4$): the degenerate subcomplex is acyclic and shifts
+both by 2, leaving $H^2 = 1$ either way, with the offset itself machine-checked.
+Hence
+\begin{center}
+$\eta = [E] \neq 0$ is \emph{the} nonzero class of $H^2(V_4; K_1)$,
+\end{center}
+and Theorem~4.2(4) reads: \textbf{the tower's connecting obstruction is $\eta$ at
+every level.}
+\end{theorem}
+
+\begin{proof}
+The cocycle identity and the coboundary exhaustion are finite computations
+(kernel-checked; \S9). The dimension count is an exact $\F_2$ rank computation
+(replayed; two independent implementations agree). Nonvanishing follows from the
+exhaustion; uniqueness from the dimension.
+\end{proof}
+
+\begin{remark}[monomial labels: a notational trap]
+It is tempting to label $\eta$ by monomials in the degree-one generators $x_P$,
+$x_\sigma$ of $H^*(V_4; \F_2)$ via the socle embedding
+$s \otimes (-) : H^2(V_4; \F_2) \to H^2(V_4; K_1)$. Care: this embedding is
+\emph{not} injective on classes --- its effect depends on the extension convention
+used to present $K_1$. In the presentation of Definition~4.1 (extension along the
+$P$-direction), one finds $[s \otimes x_P^2] = [s \otimes x_P x_\sigma] = 0$ while
+$[s \otimes x_\sigma^2] = \eta$ --- consistent with $E$'s support on the
+$\sigma$-pairs. In the \emph{diagonal} presentation (extension along
+$x_P + x_\sigma$) all three monomial classes equal $\eta$, and there the diagonal
+square $[s \otimes (x_P + x_\sigma)^2] = [s \otimes (x_P^2 + x_\sigma^2)]
+= \eta + \eta = 0$ --- a genuine trap: the naive ``square of the extension class''
+vanishes even though $\eta$ does not. A convention-independent description is the
+explicit cocycle $E$ of Theorem~5.1 (which is what the Lean layer certifies), or the
+all-monomials representative $s \otimes (x_P^2 + x_P x_\sigma + x_\sigma^2)$, which
+lands on $\eta$ in both presentations. The shipped replay computes all three monomial
+classes in both conventions and certifies this remark.
+\end{remark}
+
+\section{The split-positive theorem}
+
+\begin{theorem}[split-positive]
+For the tower $(K_m)_m$:
+\begin{enumerate}[label=\arabic*.,leftmargin=*]
+\item \textbf{(Value, every level.)} For every $m \ge 1$ the levelwise obstruction
+value exists and is the same nonzero class: $\delta_m(e_m) = \eta \neq 0$
+(Theorems~4.2, 5.1).
+\item \textbf{(No persistent class.)} No nonzero reduction-persistent class exists:
+the image of $H^1(K_{m+1}) \to H^1(K_m)$ equals $\ker \delta_m = 0$ --- directly by
+Theorem~4.2(4,5), and structurally by exactness of the long exact sequence (a
+persistent class lies in the image of the reduction, which equals the kernel of the
+connecting map [4]; the general principle is the published [9, Thm.~8.2]).
+\end{enumerate}
+\end{theorem}
+
+The two halves are not in tension: they are the two sides of the same exactness. A
+tower whose every rung genuinely obstructs ($\delta$ injective on $H^1$) is
+\emph{exactly} a tower in which nothing persists. \hfill\qedsymbol
+
+\begin{definition}[the level-indexed encoding]
+The correct object carrying the tower's information is the \textbf{level-indexed
+family}
+\begin{center}
+$m \mapsto (m,\, K_m,\, H^1(V_4; K_m),\, \delta_m,\, \eta)$,
+\end{center}
+with the level $m$ as an explicit index. By the published counting and exactness
+theorems [9, \S8], no single degree-one class and no single persistent tower class
+can encode the family: the level index is irreducible data. This is the
+carrier-internal face of the series' level $\neq$ degree principle: the carry stays
+in degree one [8], the levels stay levels [6, 7], and the tower stores its per-level
+values side by side rather than in one class.
+\end{definition}
+
+\begin{remark}[the quantum boundary, unchanged]
+The published scoped no-go [9] separates the carrier's towers from the Bockstein
+obstructions of CSS codes under six admissibility axioms; the present tower does not
+alter that boundary --- it is precisely the object that lives on the carrier's side of
+it: all rungs, all values, no persistent class, while a CSS-side complex can carry
+nonzero Bockstein obstructions on a persistent-type class. Nothing in this paper
+asserts or denies any correspondence beyond what [9] proves.
+\end{remark}
+
+\section{Scope, and what is not claimed}
+
+\begin{itemize}[leftmargin=*]
+\item \textbf{D4 / $V_4$ only.} All computations are for the four-element carrier's
+symmetry group. Larger De Morgan lattices are open.
+\item \textbf{Uniseriality is the exact obstruction claimed.} Theorem~3.2 closes
+uniserial length-3 modules; $R$-modules with non-chain Loewy diagrams of length 3
+exist (e.g.\ $R$ itself) --- they are not towers extending the one-leg seed, which is
+what the forcing argument needs.
+\item \textbf{The tower is not a quantum dictionary} (Remark~6.3).
+\item \textbf{Verification split stated plainly:} the all-$m$ ladder and the $\eta$
+cocycle identities are kernel-checked in Lean; the $H^2$ dimension count and the
+convention analysis are exact-arithmetic replays (two independent implementations);
+no result rests on an unfiled artifact.
+\end{itemize}
+
+\section{Mechanization and verification}
+
+\textbf{Lean (structural spine).} The Lean 4 library \texttt{GammaTower} (core only;
+no mathlib, no \texttt{native\_decide}, no \texttt{sorry}, no \texttt{axiom}
+declarations; 22 theorems: 16 axiom-free, 6 with kernel axiom profile within
+\texttt{[propext, Quot.sound]}; no classical choice):
+
+\begin{itemize}[leftmargin=*]
+\item \texttt{Ladder} --- the all-$m$ arithmetic core, symbolic in $p = 2^{m-1}$: the
+$b$-leg order-2 classification; the connecting defect $2p \neq 0 \bmod 4p$ with socle
+value 1 after division; the reduction $2p \equiv 0 \bmod 2p$; the assembled split
+arithmetic, uniform in $m$;
+\item \texttt{Counts} --- $|Z^1| = 2^{m+1}$, $|B^1| = 2^m$, $|H^1| = 2$ by full
+enumeration for $m = 1..4$;
+\item \texttt{EtaClass} --- the action axioms, $E$'s support table, the 2-cocycle
+identity, and the non-coboundary exhaustion over all 256 one-cochains.
+\end{itemize}
+
+See \texttt{lean/gammatower/} and the frozen audit \texttt{axcheck.log}.
+
+\textbf{Replay (independent).} Two standalone exact-arithmetic scripts (Python,
+stdlib only), frozen outputs, all checks passing:
+
+\begin{itemize}[leftmargin=*]
+\item \texttt{replay\_eta\_class.py} (66 checks) --- the $H^2$ computation in the full
+inhomogeneous bar complex ($\dim Z^2 = 7$, $B^2 = 6$, $H^2 = 1$) with a
+machine-checked reconciliation against the normalized convention ($Z^2 = 5$,
+$B^2 = 4$, $H^2 = 1$); the connecting cocycle table for $m = 1..6$ (identical at
+every level; divisibility by $2^m$ certified entrywise); the cocycle and
+non-coboundary certificates, including an explicit detecting functional annihilating
+$B^2$ and evaluating to 1 on $\eta$; and the full two-convention monomial analysis of
+Remark~5.2, with both presentations computed rather than asserted.
+\item \texttt{replay\_allm\_ladder.py} (178 checks) --- the closed forms of
+Theorem~4.2: membership of the parametrized $Z^1$ verified on all sixteen pairs for
+$m = 1..8$, the converse exhaustively for $m \le 5$ (joint scan of all pairs; over a
+million at $m = 5$) and over \emph{all} maps $V_4 \to K_m$ for $m \le 2$; $B^1$
+matched against the enumerated coboundary image; $|H^1| = 2$ with the coset
+decomposition; the defect identity
+$(dE_m)(g,h) = 2^m \cdot s \cdot \sigma_{\mathrm{bit}}(g)\sigma_{\mathrm{bit}}(h)$
+over all pairs for each $m$; and the split verdict
+($\ker \delta_m = \operatorname{im} \rho_m = 0$) at every rung, with an independent
+re-derivation of $\eta \neq 0$.
+\end{itemize}
+
+The $m \le 6$ ladder enumeration is additionally published, with its own replay, in
+[9].
+
+\section{Authorship and provenance}
+
+The mathematics is the author's, developed inside the author's carrier programme. AI
+assistance (Anthropic Claude family) was used for the machine-verification layer ---
+the Lean 4 development, the replay scripts, and manuscript preparation --- with the
+Lean 4 kernel as the acceptance gate for that layer. Corrections are invited.
+
+\begin{thebibliography}{99}
+\raggedright
+
+\bibitem{ref1} N. D. Belnap, \emph{A useful four-valued logic}, in: J. M. Dunn,
+G. Epstein (eds.), Modern Uses of Multiple-Valued Logic, Reidel, 1977, pp.~5--37.
+doi:10.1007/978-94-010-1161-7\_2
+
+\bibitem{ref2} J. A. Kalman, \emph{Lattices with involution}, Trans. Amer. Math. Soc.
+87 (1958), 485--491. doi:10.1090/S0002-9947-1958-0095135-X
+
+\bibitem{ref3} J. McCleary, \emph{A User's Guide to Spectral Sequences}, 2nd ed.,
+Cambridge Univ. Press, 2001. (Bockstein towers.)
+
+\bibitem{ref4} K. S. Brown, \emph{Cohomology of Groups}, Grad. Texts in Math. 87,
+Springer, 1982. doi:10.1007/978-1-4684-9327-6
+
+\bibitem{ref5} C. A. Weibel, \emph{An Introduction to Homological Algebra}, Cambridge
+Univ. Press, 1994. doi:10.1017/CBO9781139644136
+
+\bibitem{ref6} W. C. Yang, \emph{The Price of NOT on D4}, 2026. GitHub:
+\url{https://github.com/ycmath/price-of-not-on-d4}, doi:10.5281/zenodo.21800033
+
+\bibitem{ref7} W. C. Yang, \emph{The Cohomological Price of NOT}, 2026. GitHub:
+\url{https://github.com/ycmath/cohomological-price-of-not},
+doi:10.5281/zenodo.21775055
+
+\bibitem{ref8} W. C. Yang, \emph{Carry and Associator Decouple by Bidegree: the Socle
+Differential of the Dual-Rail Carrier}, 2026. GitHub:
+\url{https://github.com/ycmath/carry-bidegree-decoupling},
+doi:10.5281/zenodo.21869440
+
+\bibitem{ref9} W. C. Yang, \emph{The Dual-Rail Carry and the Bockstein Obstructions
+of CSS Codes Are Distinct Siblings: a Scoped No-Go}, 2026. GitHub:
+\url{https://github.com/ycmath/carry-qec-distinct-siblings},
+doi:10.5281/zenodo.21869871
+
+\bibitem{ref10} D. J. Benson, \emph{Representations and Cohomology I}, Cambridge
+Univ. Press, 1991. doi:10.1017/CBO9780511623615
+
+\bibitem{ref11} J. L. Alperin, \emph{Local Representation Theory}, Cambridge Univ.
+Press, 1986. doi:10.1017/CBO9780511623592
+
+\bibitem{ref12} V. A. Ba\v{s}ev, \emph{Representations of the group
+$\Z_2 \times \Z_2$ in a field of characteristic 2}, Dokl. Akad. Nauk SSSR 141 (1961),
+1015--1018.
+
+\end{thebibliography}
+
+\noindent Series hub: \url{https://github.com/ycmath/dual-rail-carrier-program}
+
+\end{document}

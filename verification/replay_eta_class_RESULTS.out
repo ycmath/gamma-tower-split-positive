@@ -1,0 +1,214 @@
+========================================================================
+replay_eta_class.py -- the class eta in H^2(V4; K_1)
+========================================================================
+group        V4 = {1, P, s, sP}
+module       K_m = (Z/2^m)^2, basis (socle-vector, head-vector)
+action       P and sP act by M = [[1,1],[0,-1]] mod 2^m
+             1 and s act trivially   (action character chi = x_P)
+generator    f(P) = 0,  f(s) = f(sP) = (2^(m-1), 0)
+arithmetic   exact integers and exact F2 linear algebra
+
+------------------------------------------------------------------------
+(a) H^2(V4; K_1): full inhomogeneous bar complex
+------------------------------------------------------------------------
+COCHAINS ARE NOT NORMALIZED: C^n = all maps V4^n -> K_1.
+
+  dim C^0 (over F2)          = 2
+  dim C^1 (over F2)          = 8
+  dim C^2 (over F2)          = 32
+  dim C^3 (over F2)          = 128
+  rank d^0                   = 1
+  rank d^1                   = 6
+  rank d^2                   = 25
+  dim Z^1 = dim C^1 - rank d^1 = 2
+  dim B^1 = rank d^0           = 1
+  dim H^1                      = 1
+  dim Z^2 = dim C^2 - rank d^2 = 7
+  dim B^2 = rank d^1           = 6
+  dim H^2                      = 1
+
+[PASS] unnormalized dim C^1 = 8, C^2 = 32, C^3 = 128
+[PASS] unnormalized rank d^0 = 1
+[PASS] unnormalized rank d^1 = 6
+[PASS] unnormalized rank d^2 = 25
+[PASS] unnormalized dim Z^2 = 7
+[PASS] unnormalized dim B^2 = 6
+[PASS] dim H^2(V4; K_1) = 1  (so H^2 = C2)
+[PASS] dim H^1(V4; K_1) = 1  (so H^1 = C2)
+[PASS] d^1 o d^0 = 0
+[PASS] d^2 o d^1 = 0
+
+------------------------------------------------------------------------
+(a') reconciliation: normalized subcomplex vs full complex
+------------------------------------------------------------------------
+  quantity                unnormalized   normalized   difference
+  dim C^1                       8            6            2
+  dim C^2                      32           18           14
+  dim C^3                     128           54           74
+  rank d^0                      1            1            0
+  rank d^1                      6            4            2
+  rank d^2                     25           13           12
+  dim Z^2                       7            5            2
+  dim B^2                       6            4            2
+  dim H^2                       1            1            0
+  dim H^1                       1            1            0
+
+  A cochain space splits as normalized part + degenerate part.
+  The degenerate subcomplex is acyclic, so it adds the same amount
+  to Z^2 and to B^2 (+2 each here) and H^2 is unchanged.
+  Reports quoting rank d^1 = 4 and rank d^2 = 13 use the normalized
+  convention; the unnormalized values here are 6 and 25.
+
+[PASS] normalized dim C^1 = 6, C^2 = 18, C^3 = 54
+[PASS] normalized rank d^1 = 4
+[PASS] normalized rank d^2 = 13
+[PASS] normalized dim Z^2 = 5, dim B^2 = 4
+[PASS] normalized dim H^2 = 1
+[PASS] both conventions agree on dim H^2
+[PASS] both conventions agree on dim H^1
+[PASS] rank d^1 differs by exactly 2 (degenerate directions)
+[PASS] dim Z^2 and dim B^2 both shift by exactly 2
+
+------------------------------------------------------------------------
+(b) connecting-map cocycle for 0 -> K_1 -> K_{m+1} -> K_m -> 0
+------------------------------------------------------------------------
+  lift the K_m generator to K_{m+1} by the same formula, take its
+  coboundary in K_{m+1}, then divide by 2^m to land in K_1.
+[PASS] m = 1: d(lift) is divisible by 2^1 in every entry
+[PASS] m = 1: quotient table equals the expected eta table
+[PASS] m = 1: support is exactly the four pairs from {s, sP}
+[PASS] m = 1: every nonzero value is the socle-vector (1,0)
+[PASS] m = 2: d(lift) is divisible by 2^2 in every entry
+[PASS] m = 2: quotient table equals the expected eta table
+[PASS] m = 2: support is exactly the four pairs from {s, sP}
+[PASS] m = 2: every nonzero value is the socle-vector (1,0)
+[PASS] m = 3: d(lift) is divisible by 2^3 in every entry
+[PASS] m = 3: quotient table equals the expected eta table
+[PASS] m = 3: support is exactly the four pairs from {s, sP}
+[PASS] m = 3: every nonzero value is the socle-vector (1,0)
+[PASS] m = 4: d(lift) is divisible by 2^4 in every entry
+[PASS] m = 4: quotient table equals the expected eta table
+[PASS] m = 4: support is exactly the four pairs from {s, sP}
+[PASS] m = 4: every nonzero value is the socle-vector (1,0)
+[PASS] m = 5: d(lift) is divisible by 2^5 in every entry
+[PASS] m = 5: quotient table equals the expected eta table
+[PASS] m = 5: support is exactly the four pairs from {s, sP}
+[PASS] m = 5: every nonzero value is the socle-vector (1,0)
+[PASS] m = 6: d(lift) is divisible by 2^6 in every entry
+[PASS] m = 6: quotient table equals the expected eta table
+[PASS] m = 6: support is exactly the four pairs from {s, sP}
+[PASS] m = 6: every nonzero value is the socle-vector (1,0)
+[PASS] the table is literally the same for all m = 1..6
+
+  eta as a table of values in K_1 (basis: socle, head):
+      g \ h        1     P     s    sP
+      1        (0,0) (0,0) (0,0) (0,0)
+      P        (0,0) (0,0) (0,0) (0,0)
+      s        (0,0) (0,0) (1,0) (1,0)
+      sP       (0,0) (0,0) (1,0) (1,0)
+
+  raw coboundary before dividing, at m = 3 (values mod 2^4 = 16):
+      g \ h        1     P     s    sP
+      1        (0,0) (0,0) (0,0) (0,0)
+      P        (0,0) (0,0) (0,0) (0,0)
+      s        (0,0) (0,0) (8,0) (8,0)
+      sP       (0,0) (0,0) (8,0) (8,0)
+  every nonzero raw entry is 2^3 = 8 times the socle-vector.
+
+------------------------------------------------------------------------
+(c) eta is a 2-cocycle and is not a 2-coboundary
+------------------------------------------------------------------------
+[PASS] eta is a 2-cocycle (d^2 eta = 0)
+[PASS] eta is NOT a 2-coboundary
+[PASS] eta generates H^2(V4; K_1) = C2
+[PASS] eta != 0 in H^2(V4; K_1)
+
+  explicit detecting functional:
+      ell(phi) = phi_socle(1,1) + phi_socle(s,s)  in F2
+[PASS] ell annihilates every 2-coboundary
+[PASS] ell(eta) = 1
+
+------------------------------------------------------------------------
+(d) convention analysis: quadratic monomials in x_P and x_s
+------------------------------------------------------------------------
+  x_P and x_s are the degree-one generators dual to P and s, taken
+  as F2-valued inhomogeneous 1-cocycles and pushed into K_1 through
+  the socle.  soc (x) u v denotes the cup product (g,h) -> u(g)v(h)
+  times the socle-vector.
+
+  P-only convention (the setting of this script):
+  representative                         cocycle   class 0   class eta
+  soc (x) x_P^2                          True      True      False    
+  soc (x) x_P x_s                        True      True      False    
+  soc (x) x_s x_P                        True      True      False    
+  soc (x) x_s^2                          True      False     True     
+  soc (x) (x_P^2 + x_P x_s + x_s^2)      True      False     True     
+  soc (x) (x_P + x_s) cup (x_P + x_s)    True      False     True     
+  soc (x) (x_P^2 + x_s^2)                True      False     True     
+
+[PASS] all seven representatives are 2-cocycles
+[PASS] [soc (x) x_P^2] = 0
+[PASS] [soc (x) x_P x_s] = 0
+[PASS] [soc (x) x_s x_P] = 0 (reversed bar orientation)
+[PASS] [soc (x) x_s^2] = eta
+[PASS] [soc (x) x_s^2] equals the connecting cocycle on the nose
+[PASS] all-ones representative soc (x) (x_P^2 + x_P x_s + x_s^2) ~ eta
+[PASS] diagonal square, bar level, soc (x) (x_P+x_s) cup (x_P+x_s) ~ eta
+[PASS] diagonal square, polynomial form, soc (x) (x_P^2 + x_s^2) ~ eta
+[PASS] the two forms of the diagonal square are cohomologous to each other
+
+------------------------------------------------------------------------
+(d') the same monomials in the diagonal-extension convention
+------------------------------------------------------------------------
+  For contrast only: now BOTH P and s act by M (action character
+  chi = x_P + x_s).  The cochain spaces are the same, the
+  coboundaries are not.
+
+  dim H^2 in the diagonal convention = 1
+[PASS] diagonal convention: dim H^2 = 1
+[PASS] diagonal convention: the connecting table is the same table
+[PASS] diagonal convention: eta is a nonzero class
+
+  representative                         cocycle   class 0   class eta
+  soc (x) x_P^2                          True      False     True     
+  soc (x) x_P x_s                        True      False     True     
+  soc (x) x_s x_P                        True      False     True     
+  soc (x) x_s^2                          True      False     True     
+  soc (x) (x_P^2 + x_P x_s + x_s^2)      True      False     True     
+  soc (x) (x_P + x_s) cup (x_P + x_s)    True      True      False    
+  soc (x) (x_P^2 + x_s^2)                True      True      False    
+
+[PASS] diagonal convention: all three monomial classes equal eta
+[PASS] diagonal convention: diagonal square, polynomial form, = 0
+[PASS] diagonal convention: diagonal square, bar level, = 0
+
+------------------------------------------------------------------------
+honest statement about the two conventions
+------------------------------------------------------------------------
+  1. In the P-only convention used here (P acts by M, s acts
+     trivially) the three monomial classes are
+         [soc (x) x_P^2]   = 0
+         [soc (x) x_P x_s] = 0
+         [soc (x) x_s^2]   = eta
+     and therefore the DIAGONAL SQUARE IS eta:
+         [soc (x) (x_P + x_s)^2] = [soc (x) x_P^2] + [soc (x) x_s^2]
+                                 = 0 + eta = eta.
+
+  2. The familiar statement 'the diagonal square is zero' belongs to
+     the DIAGONAL-EXTENSION convention (both P and s act by M).
+     There all three monomial classes are equal to eta, so
+         [soc (x) (x_P + x_s)^2] = eta + eta = 0.
+
+  Both facts are verified above.  They are not in conflict: they are
+  statements about two different coefficient modules.  Quoting the
+  second one inside the first convention is the error this section
+  is designed to prevent.
+
+------------------------------------------------------------------------
+summary
+------------------------------------------------------------------------
+  checks passed: 66 / 66
+  dim H^2(V4; K_1) = 1, generated by eta
+  eta(g,h) = socle-vector when g and h both lie in {s, sP}, else 0
+
+VERDICT: ALL PASS
