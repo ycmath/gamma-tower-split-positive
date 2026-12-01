@@ -7,7 +7,7 @@ DOI: [10.5281/zenodo.21871946](https://doi.org/10.5281/zenodo.21871946)
 Part of the [Dual-Rail Carrier Program](https://github.com/ycmath/dual-rail-carrier-program) — the series hub (map, citation DAG, DOIs, release standards).
 
 Does the dual-rail carrier's carry — the socle differential of its
-resolved block ([10.5281/zenodo.21869440](https://doi.org/10.5281/zenodo.21869440))
+resolved block ([10.5281/zenodo.21869439](https://doi.org/10.5281/zenodo.21869439))
 — seed a carrier-internal 2-adic tower? The answer is a precise **split**:
 
 1. **Route forcing.** Over R = 𝔽₂[V₄] ≅ 𝔽₂[u,v]/(u²,v²): rad³ = 0 caps
@@ -93,7 +93,7 @@ lake build
 
 - *Carry and Associator Decouple by Bidegree*:
   https://github.com/ycmath/carry-bidegree-decoupling
-  (DOI: 10.5281/zenodo.21869440) — the socle seed.
+  (DOI: 10.5281/zenodo.21869439) — the socle seed.
 - *Carry vs CSS Bockstein: Distinct Siblings*:
   https://github.com/ycmath/carry-qec-distinct-siblings
   (DOI: 10.5281/zenodo.21869871) — the tower object, the m ≤ 6 ladder,
